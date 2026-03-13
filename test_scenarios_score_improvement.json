@@ -1,0 +1,287 @@
+{
+  "scenarios": [
+    {
+      "name": "Improve Resume Score from 35 to 75",
+      "description": "Complete Work History descriptions, Education section, and add Skills to boost the resume completion score from ~35% to ~75%. Score breakdown: Contact(0%) -> Work History basic(20%) -> Work History+descriptions(45%) -> Education(70%) -> Skills(85%). Filling all three gaps pushes the score past 75%. This scenario assumes a resume already has Contact Info and basic Work History filled (score ~35) and fills in the missing pieces.",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Wait for page to load"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Login with Existing User Credentials",
+          "command": "Click on the Login or Sign In link on the landing page to navigate to the authentication page. Read the email and password from UserDetails.json for the most recent user and fill in the login form. Enter the email in the email field and password in the password field, then click Sign In or Log In button",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Navigate to Dashboard and Edit Resume",
+          "command": "Wait for the dashboard page to load. Find the first resume card on the dashboard and click the Edit button on it. If there is a more-options menu (three dots or kebab menu), click it first to reveal the Edit option, then click Edit",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Navigate to Work History Section",
+          "command": "Navigate to the Work History / Work Experience section of the resume builder. Click on the Work History link in the progress bar navigation (a[href*='expr']) or click the section heading for 'Work History'. If already on the finalize page, click on the work history section to edit it",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "expr"
+            }
+          ]
+        },
+        {
+          "name": "Fill Work History Job Description",
+          "command": "In the Work History section, click on the job description editor area (.DraftEditor-editorContainer or [contenteditable='true'] or .public-DraftEditor-content). Type or fill the following work responsibilities as bullet points: 'Led cross-functional team of 8 engineers to deliver cloud-based microservices platform, improving deployment speed by 60%. Designed and implemented RESTful APIs using Python and FastAPI, handling 10K+ requests per second. Mentored 3 junior developers through code reviews, pair programming, and technical documentation. Collaborated with product managers to define technical requirements and sprint planning for agile development cycles. Implemented automated CI/CD pipelines using GitHub Actions, reducing release time from 2 days to 4 hours.' Make sure to click into the editor first, then type the content",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Proceed to Education Section",
+          "command": "Click the 'Next: Education' button (button.btn-next.btn-primary or button:has-text('Next: Education') or button:has-text('Next')) to proceed to the Education section. Wait for the Education page to load",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "educ"
+            }
+          ]
+        },
+        {
+          "name": "Fill Education - School Name",
+          "command": "In the Education section, fill the School Name field (input#school or input[name='SCHO']) with 'Stanford University'",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#school"
+            }
+          ]
+        },
+        {
+          "name": "Fill Education - Degree",
+          "command": "Select 'Bachelor's' or 'Bachelor' from the Degree dropdown (select[name='DGRE'] or #degree). If it's a dropdown, click on it and select the Bachelor's option",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Fill Education - Field of Study",
+          "command": "Fill the Field of Study field (input#STUY or input[name='STUY']) with 'Computer Science'",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Fill Education - Graduation Year",
+          "command": "Select '2020' from the Graduation Year dropdown (select[name='GRYR'] or #graduationYear). If it's a dropdown, click on it and select 2020",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Fill Education - School Location",
+          "command": "Fill the School Location / City field (input#educity or input[name='SCIT']) with 'Stanford, CA'",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Save Education and Proceed",
+          "command": "Click the 'Next: Skills' button (button.btn-next.btn-primary or button:has-text('Next: Skills') or button:has-text('Next')) to save the Education section and proceed to the Skills page. Wait for page transition",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "hilt"
+            }
+          ]
+        },
+        {
+          "name": "Add Skills to Boost Score Past 75",
+          "command": "On the Skills page, fill in relevant skills. Find the skill input fields (input[name='FRFM'] or [aria-label='Skill'] or input[placeholder*='Skill']). Type 'Python' in the first skill input, 'JavaScript' in the second, 'Cloud Computing' in the third, 'Machine Learning' in the fourth, 'RESTful APIs' in the fifth, and 'Agile/Scrum' in the sixth. If there is a search box (#positionSearchBox), you can also search for skills by job title. If there is an 'Add skills' button (#modal-btn-secondary or button:has-text('Add skills')), click it to open the skill picker and select skills from suggestions",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Save Skills and Proceed",
+          "command": "Click the 'Next: Summary' button (button.btn-next.btn-primary or button:has-text('Next: Summary') or button:has-text('Next')) to save the Skills section and proceed. Wait for the page to fully load",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Resume Score Reached 75",
+          "command": "Take a screenshot of the current page to capture the completion progress bar. Look for the completion score displayed on the page - it should show approximately 75% or higher. Check .completeness-text or .completion-score-text or the progress bar for the updated score",
+          "validations": [
+            {
+              "type": "score_meets_minimum",
+              "min_score": 75
+            }
+          ]
+        }
+      ],
+      "teardown": {
+        "commands": [
+          "Take a final screenshot showing the completion score",
+          "Close any open dialogs"
+        ]
+      }
+    },
+    {
+      "name": "Improve Resume Score - New User Flow (35 to 75)",
+      "description": "Full end-to-end flow: register new user, fill Contact Info (score ~0), fill basic Work History (score ~20), add job descriptions (score ~45), complete Education (score ~70), add Skills (score ~85, hitting 75+ target). This scenario starts from scratch and builds up to 75%.",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Wait for page to load"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Start Building Resume",
+          "command": "Click on 'Build My Resume' or 'Create My Resume' or any call-to-action button on the landing page to start the resume creation flow. If prompted to choose a template, select the first available template",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Choose Template If Required",
+          "command": "If a template selection page is shown, select the first template by clicking on it. Then click 'Use This Template' or the confirm button to proceed. If no template selection is shown, skip this step",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Fill Contact Information",
+          "command": "Fill in the contact information form: First Name as 'Michael' in input#textFNAM, Last Name as 'Johnson' in input#textLNAM, City as 'San Francisco' in input#city, Phone as '555-234-5678' in input#HPHN, Email as {{email}} in input#EMAI. Use the selectors with fallbacks: [name='FNAM'], [name='LNAM'], [name='CITY'], [name='HPHN'], [name='EMAI']",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#textFNAM"
+            }
+          ]
+        },
+        {
+          "name": "Proceed to Work History",
+          "command": "Click the 'Next: Work history' button (button.btn-next.btn-primary or button:has-text('Next: Work history') or button:has-text('Next')) to proceed to the Work History section",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "expr"
+            }
+          ]
+        },
+        {
+          "name": "Fill Work History - Job Title and Employer",
+          "command": "Fill the Job Title field (input#position or input[name='JTIT']) with '{{job_title}}'. Fill the Employer field (input#company or input[name='COMP']) with '{{employer}}'. Fill the City field (input#jobcity or input[name='JCIT']) with 'Mountain View, CA'. For start date, fill '01/2020' in the start date field [name='JSTD']. Check the 'I currently work here' checkbox [name='PRSN'] if available, otherwise fill end date as '12/2024' in [name='EDDT']",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#position"
+            }
+          ]
+        },
+        {
+          "name": "Fill Work History - Job Description (Key to Score Boost)",
+          "command": "This is CRITICAL for boosting the score. Click on the job description editor area (.DraftEditor-editorContainer or [contenteditable='true'] or .public-DraftEditor-content or [role='textbox']). Type the following work responsibilities: 'Led cross-functional team of 8 engineers to deliver cloud-based microservices platform, improving deployment speed by 60%. Designed and implemented RESTful APIs using Python and FastAPI, handling 10K+ requests per second. Mentored 3 junior developers through code reviews, pair programming, and technical documentation. Collaborated with product managers to define technical requirements and sprint planning for agile development cycles. Implemented automated CI/CD pipelines using GitHub Actions, reducing release time from 2 days to 4 hours.' First click the editor, wait for it to focus, then type the content",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": ".DraftEditor-editorContainer"
+            }
+          ]
+        },
+        {
+          "name": "Proceed to Education Section",
+          "command": "Click the 'Next: Education' button (button.btn-next.btn-primary or button:has-text('Next: Education') or button:has-text('Next')) to proceed to the Education section",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "educ"
+            }
+          ]
+        },
+        {
+          "name": "Fill Education - Complete Section",
+          "command": "Fill the Education section completely: School Name (#school or [name='SCHO']) with 'Stanford University'. Select 'Bachelor's' from Degree dropdown ([name='DGRE']). Fill Field of Study (#STUY or [name='STUY']) with 'Computer Science'. Select graduation year '2020' from the Graduation Year dropdown ([name='GRYR']). Fill School Location (#educity or [name='SCIT']) with 'Stanford, CA'",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#school"
+            }
+          ]
+        },
+        {
+          "name": "Save Education and Check Score",
+          "command": "Click the 'Next: Skills' button (button.btn-next.btn-primary or button:has-text('Next: Skills') or button:has-text('Next')) to save the Education section. Wait for the Skills page to load",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "hilt"
+            }
+          ]
+        },
+        {
+          "name": "Add Skills to Reach 75 Percent",
+          "command": "On the Skills page, add relevant skills to boost the score from 70 to 75+. Fill the skill input fields (input[name='FRFM'] or [aria-label='Skill'] or input[placeholder*='Skill']) with these skills: 'Python' in the first input, 'JavaScript' in the second, 'Cloud Computing' in the third, 'Machine Learning' in the fourth, 'RESTful APIs' in the fifth, 'Agile/Scrum' in the sixth. Alternatively, if a skill search box (#positionSearchBox) is present, search for 'Software Engineer' and select suggested skills. If there is an 'Add skills' button, click it to add more skill inputs if needed",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Save Skills and Verify Score",
+          "command": "Click the 'Next: Summary' button (button.btn-next.btn-primary or button:has-text('Next: Summary') or button:has-text('Next')) to save Skills and proceed. Wait for the page to fully load and the completion score to update",
+          "validations": [
+            {
+              "type": "score_meets_minimum",
+              "min_score": 75
+            }
+          ]
+        },
+        {
+          "name": "Screenshot Final Score",
+          "command": "Take a screenshot to document the final completion score showing 75% or higher. This confirms successful score improvement from the initial 0% through filling Contact Info, Work History with descriptions, Education, and Skills sections",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ],
+      "teardown": {
+        "commands": [
+          "Take a final screenshot of the resume builder showing the completion progress",
+          "Close any open dialogs"
+        ]
+      }
+    }
+  ]
+}

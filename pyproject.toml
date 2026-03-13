@@ -1,0 +1,44 @@
+[project]
+name = "rag-automation-testing"
+version = "1.0.0"
+description = "RAG-powered browser automation testing with Playwright MCP"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "."]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+    "-ra",
+]
+markers = [
+    "unit: Unit tests (no browser, no API calls)",
+    "integration: Integration tests (may use API calls)",
+    "e2e: End-to-end tests (requires browser + API keys)",
+    "slow: Tests that take > 30 seconds",
+    "smoke: Quick smoke tests for CI",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning",
+]
+log_cli = true
+log_cli_level = "INFO"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*", "*/__pycache__/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 50
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+    "pass",
+    "raise NotImplementedError",
+]

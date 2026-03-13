@@ -1,0 +1,40 @@
+{
+  "description": "MyPerfectResume registered user credentials for sign-in",
+  "website": "https://www.myperfectresume.com",
+  "users": [
+    {
+      "name": "Rinku Rani",
+      "email": "rinku.rani.test2026@gmail.com",
+      "password": "Test@Mpr2026!",
+      "registered_on": "2026-02-20",
+      "resume_details": {
+        "job_title": "Software Engineer",
+        "employer": "Tech Solutions Pvt Ltd",
+        "education": "Bachelor of Science in Computer Science - Delhi University",
+        "experience_level": "3-5 Years"
+      }
+    },
+    {
+      "name": "John Doe",
+      "email": "26_02_27_145542848_mpr@mail-qa.livecareer.com",
+      "password": "Test@Mpr2026!",
+      "registered_on": "2026-02-27",
+      "order_id": "92871154",
+      "plan": "14-Day Full Access",
+      "amount": "₹195.00",
+      "payment_card": "Mastercard ending 0087",
+      "resume_details": {
+        "template": "MLC1",
+        "contact": {
+          "first_name": "John",
+          "last_name": "Doe",
+          "city": "New York",
+          "phone": "555-123-4567"
+        },
+        "education": "Bachelor of Science in Computer Science - Delhi University",
+        "skills": ["Javascript", "SQL", "Object-oriented programming", "Python"],
+        "experience_level": "3-5 Years"
+      }
+    }
+  ]
+}

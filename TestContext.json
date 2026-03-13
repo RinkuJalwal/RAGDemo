@@ -1,0 +1,27 @@
+{
+  "description": "Test context data for MyPerfectResume automation runs",
+  "portal": "https://www.myperfectresume.com",
+  "created_on": "2026-02-20",
+
+  "payment_card": {
+    "card_type": "Mastercard",
+    "card_number": "5500000000000087",
+    "cvv": "087",
+    "expiry_date": "01/32",
+    "card_holder_name": "LiveCareer",
+    "billing_zip_code": "12345"
+  },
+
+  "email_format": {
+    "pattern": "{YY}_{MM}_{DD}_{HHMMSSmmm}_mpr@mail-qa.livecareer.com",
+    "domain": "mail-qa.livecareer.com",
+    "suffix": "_mpr",
+    "description": "Email is generated using date-time stamp: YY=2-digit year, MM=month, DD=day, HH=hour, MM=minute, SS=second, mmm=milliseconds, followed by '_mpr' prefix before the @ symbol",
+    "example": "26_02_20_112326521_mpr@mail-qa.livecareer.com"
+  },
+
+  "user_defaults": {
+    "reference": "UserDetails.json",
+    "note": "Registered user credentials are stored in UserDetails.json for sign-in automation"
+  }
+}

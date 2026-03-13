@@ -1,0 +1,32 @@
+{
+  "scenarios": [
+    {
+      "name": "Quick Contact Info Test",
+      "description": "Simple test of contact information entry",
+      "setup": {
+        "url": "https://www.myperfectresume.com/build-resume/section/cntc"
+      },
+      "steps": [
+        {
+          "name": "Fill Name Fields",
+          "command": "Fill in first name as Alice and last name as Johnson",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "input#textFNAM"
+            }
+          ]
+        },
+        {
+          "name": "Fill Contact Details",
+          "command": "Enter email alice.johnson@test.com and phone 555-0123",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

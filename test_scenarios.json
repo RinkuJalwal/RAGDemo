@@ -1,0 +1,482 @@
+{
+  "scenarios": [
+    {
+      "name": "Complete Resume Creation Flow",
+      "description": "Test the full resume creation process from contact info to download",
+      "setup": {
+        "url": "https://www.myperfectresume.com/build-resume",
+        "commands": [
+          "Wait for page to load"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Fill Contact Information",
+          "command": "Fill in first name as {{user_name}}, email as {{email}}, and phone number as 555-123-4567",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#textFNAM"
+            },
+            {
+              "type": "text_contains",
+              "text": "contact"
+            }
+          ]
+        },
+        {
+          "name": "Add Work Experience",
+          "command": "Add job title as {{job_title}} at {{employer}} from January 2020 to Present",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "expr"
+            }
+          ]
+        },
+        {
+          "name": "Add Job Description for Score Boost",
+          "command": "Click on the job description editor area (.DraftEditor-editorContainer or [contenteditable='true'] or .public-DraftEditor-content). Type detailed work responsibilities: 'Led cross-functional team of 8 engineers to deliver cloud-based microservices platform, improving deployment speed by 60%. Designed and implemented RESTful APIs using Python and FastAPI, handling 10K+ requests per second. Mentored 3 junior developers through code reviews and technical documentation. Implemented automated CI/CD pipelines using GitHub Actions, reducing release time from 2 days to 4 hours.' Click into the editor first, then type the content",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Add Education",
+          "command": "Fill the Education section completely: School Name (#school or [name='SCHO']) with 'Stanford University'. Select 'Bachelor's' from Degree dropdown ([name='DGRE']). Fill Field of Study (#STUY or [name='STUY']) with 'Computer Science'. Select graduation year '2019' from the Graduation Year dropdown ([name='GRYR']). Fill School Location (#educity or [name='SCIT']) with 'Stanford, CA'",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "Education"
+            },
+            {
+              "type": "score_meets_minimum",
+              "min_score": 75
+            }
+          ]
+        },
+        {
+          "name": "Add Skills",
+          "command": "Add skills: Python, JavaScript, Cloud Computing, Machine Learning",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Review and Navigate to Download",
+          "command": "Navigate to review and download page",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "review"
+            }
+          ]
+        }
+      ],
+      "teardown": {
+        "commands": [
+          "Close any open dialogs"
+        ]
+      }
+    },
+    {
+      "name": "Contact Information Validation",
+      "description": "Test contact information form with various inputs",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder contact information section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Enter Basic Contact Info",
+          "command": "Fill first name as Jane and last name as Smith",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#textFNAM"
+            }
+          ]
+        },
+        {
+          "name": "Add Email and Phone",
+          "command": "Enter email {{email}} and phone 555-987-6543",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#EMAI"
+            }
+          ]
+        },
+        {
+          "name": "Add Location",
+          "command": "Enter city as San Francisco and select country as United States",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "San Francisco"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Work Experience Multiple Entries",
+      "description": "Test adding multiple work experience entries",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder work experience section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Add First Job",
+          "command": "Add job title as Software Engineer at Microsoft from June 2018 to December 2019",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Add Second Job",
+          "command": "Add job title as {{job_title}} at {{employer}} from January 2020 to Present",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "Google"
+            }
+          ]
+        },
+        {
+          "name": "Add Job Responsibilities",
+          "command": "Click on the job description editor (.DraftEditor-editorContainer or [contenteditable='true'] or .public-DraftEditor-content). Type detailed responsibilities: 'Led team of 5 engineers to build distributed systems serving 1M+ daily active users. Improved system performance by 40% through database query optimization and caching strategies. Implemented CI/CD pipeline using GitHub Actions and Docker, reducing deployment time by 75%.' Click into the editor first, then type the content",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Education Section Complete",
+      "description": "Test comprehensive education section filling",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder education section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Add University Education",
+          "command": "Enter school name as Stanford University",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "input"
+            }
+          ]
+        },
+        {
+          "name": "Select Degree",
+          "command": "Select Bachelor's degree in Computer Science",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "Bachelor"
+            }
+          ]
+        },
+        {
+          "name": "Add Graduation Date",
+          "command": "Set graduation year as 2019",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Skills Section Comprehensive",
+      "description": "Test adding various skill types",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder skills section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Add Technical Skills",
+          "command": "Add technical skills: Python, JavaScript, Java, C++",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "skill"
+            }
+          ]
+        },
+        {
+          "name": "Add Framework Skills",
+          "command": "Add frameworks: React, Node.js, Django, Spring",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Add Soft Skills",
+          "command": "Add soft skills: Leadership, Communication, Problem Solving",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Publish Profile for User",
+      "description": "Login as existing user, navigate to dashboard, and publish their resume as a public online profile",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Wait for page to load"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Navigate to Login",
+          "command": "Click on the Login or Sign In link on the landing page to navigate to the authentication page",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "auth"
+            }
+          ]
+        },
+        {
+          "name": "Login with Existing User Credentials",
+          "command": "Read the email and password from UserDetails.json for the most recent user and fill in the login form. Enter the email in the email field and password in the password field, then click Sign In or Log In button",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Dashboard Loaded",
+          "command": "Wait for the dashboard page to load and verify the user's resumes are displayed. Take a screenshot of the dashboard",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "resume"
+            }
+          ]
+        },
+        {
+          "name": "Navigate to Profile or Publish Section",
+          "command": "Look for and click on a 'Publish Profile', 'Profile', or 'Share' option in the dashboard navigation sidebar or in the resume card actions. If there's a profile link in the sidebar navigation, click it. Otherwise look for publish or share options on the resume card",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Publish the Profile",
+          "command": "Click the Publish or Publish Profile button to make the resume publicly accessible as an online profile. If there is a toggle to enable profile visibility, turn it on. If asked to select a resume, select the first/most recent resume. Confirm any publication dialogs",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Profile Published Successfully",
+          "command": "Take a screenshot to confirm the profile has been published. Look for a success message, a published profile URL, or a status indicator showing the profile is live. Capture the profile URL if displayed",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ],
+      "teardown": {
+        "commands": [
+          "Take a final screenshot of the published profile status",
+          "Close any open dialogs"
+        ]
+      }
+    },
+    {
+      "name": "Verify Edit Resume from Dashboard",
+      "description": "Login as existing user, navigate to dashboard, and verify the user can edit their resume",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Wait for page to load"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Navigate to Login",
+          "command": "Click on the Login or Sign In link on the landing page to navigate to the authentication page",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "auth"
+            }
+          ]
+        },
+        {
+          "name": "Login with Existing User Credentials",
+          "command": "Read the email and password from UserDetails.json for the most recent user and fill in the login form. Enter the email in the email field and password in the password field, then click Sign In or Log In button",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Dashboard Loaded",
+          "command": "Wait for the dashboard page to load and verify the user's resumes are displayed. Take a screenshot of the dashboard",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "resume"
+            }
+          ]
+        },
+        {
+          "name": "Click Edit on Resume",
+          "command": "Find the first resume card on the dashboard and click the Edit button or Edit link on it. If there is a more-options menu (three dots or kebab menu) on the resume card, click it first to reveal the Edit option, then click Edit",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Resume Editor Opened",
+          "command": "Wait for the resume editor to load. Verify that the resume builder sections are visible (such as Contact Information, Work Experience, Education, or Skills). Take a screenshot showing the editor is accessible",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "resume"
+            }
+          ]
+        },
+        {
+          "name": "Make a Small Edit to Contact Info",
+          "command": "If on the finalize page, click on the contact information section to edit it. If in the resume builder, navigate to the contact info section. Update the phone number to 555-999-8888 to verify editing works. Click Save or Next to confirm the changes",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Edit Saved Successfully",
+          "command": "Take a screenshot to confirm the edit was saved. Look for a success message or verify the updated information is reflected in the preview. Navigate back to the dashboard or finalize page to confirm changes persisted",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ],
+      "teardown": {
+        "commands": [
+          "Take a final screenshot of the edited resume",
+          "Close any open dialogs"
+        ]
+      }
+    },
+    {
+      "name": "Verify Download Resume from Dashboard",
+      "description": "Login as existing user, navigate to dashboard, and verify the user can download their resume",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Wait for page to load"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Navigate to Login",
+          "command": "Click on the Login or Sign In link on the landing page to navigate to the authentication page",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "auth"
+            }
+          ]
+        },
+        {
+          "name": "Login with Existing User Credentials",
+          "command": "Read the email and password from UserDetails.json for the most recent user and fill in the login form. Enter the email in the email field and password in the password field, then click Sign In or Log In button",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Dashboard Loaded",
+          "command": "Wait for the dashboard page to load and verify the user's resumes are displayed. Take a screenshot of the dashboard",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "resume"
+            }
+          ]
+        },
+        {
+          "name": "Click Download on Resume",
+          "command": "Find the first resume card on the dashboard and click the Download button on it. If the Download button is not directly visible, check the more-options menu (three dots or kebab menu) on the resume card and click Download from there",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Select Download Format",
+          "command": "If a download format dialog appears with options like PDF, Word, or Text, select PDF as the download format and click the download/confirm button. If the download starts immediately without a dialog, that is also acceptable",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Download Initiated",
+          "command": "Take a screenshot to verify the download was initiated or completed. Look for a download confirmation message, a download progress indicator, or check if the browser shows a download notification. Verify there are no error messages on the page",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ],
+      "teardown": {
+        "commands": [
+          "Take a final screenshot confirming download status",
+          "Close any open dialogs"
+        ]
+      }
+    }
+  ]
+}

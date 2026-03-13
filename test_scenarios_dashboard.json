@@ -1,0 +1,236 @@
+{
+  "scenarios": [
+    {
+      "name": "Publish Profile for User",
+      "description": "Login as existing user, navigate to dashboard, and publish their resume as a public profile",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Wait for page to load"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Navigate to Login",
+          "command": "Click on the Login or Sign In link on the landing page to navigate to the authentication page",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "auth"
+            }
+          ]
+        },
+        {
+          "name": "Login with Existing User Credentials",
+          "command": "Read the email and password from UserDetails.json for the most recent user and fill in the login form. Enter the email in the email field and password in the password field, then click Sign In or Log In button",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Dashboard Loaded",
+          "command": "Wait for the dashboard page to load and verify the user's resumes are displayed. Take a screenshot of the dashboard",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "resume"
+            }
+          ]
+        },
+        {
+          "name": "Navigate to Profile or Publish Section",
+          "command": "Look for and click on a 'Publish Profile', 'Profile', or 'Share' option in the dashboard navigation sidebar or in the resume card actions. If there's a profile link in the sidebar navigation, click it. Otherwise look for publish or share options on the resume card",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Publish the Profile",
+          "command": "Click the Publish or Publish Profile button to make the resume publicly accessible as an online profile. If there is a toggle to enable profile visibility, turn it on. If asked to select a resume, select the first/most recent resume. Confirm any publication dialogs",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Profile Published Successfully",
+          "command": "Take a screenshot to confirm the profile has been published. Look for a success message, a published profile URL, or a status indicator showing the profile is live. Capture the profile URL if displayed",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ],
+      "teardown": {
+        "commands": [
+          "Take a final screenshot of the published profile status",
+          "Close any open dialogs"
+        ]
+      }
+    },
+    {
+      "name": "Edit Resume from Dashboard",
+      "description": "Login as existing user, navigate to dashboard, and verify the user can edit their resume",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Wait for page to load"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Navigate to Login",
+          "command": "Click on the Login or Sign In link on the landing page to navigate to the authentication page",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "auth"
+            }
+          ]
+        },
+        {
+          "name": "Login with Existing User Credentials",
+          "command": "Read the email and password from UserDetails.json for the most recent user and fill in the login form. Enter the email in the email field and password in the password field, then click Sign In or Log In button",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Dashboard Loaded",
+          "command": "Wait for the dashboard page to load and verify the user's resumes are displayed. Take a screenshot of the dashboard",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "resume"
+            }
+          ]
+        },
+        {
+          "name": "Click Edit on Resume",
+          "command": "Find the first resume card on the dashboard and click the Edit button or Edit link on it. If there is a more-options menu (three dots or kebab menu) on the resume card, click it first to reveal the Edit option, then click Edit",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Resume Editor Opened",
+          "command": "Wait for the resume editor to load. Verify that the resume builder sections are visible (such as Contact Information, Work Experience, Education, or Skills). Take a screenshot showing the editor is accessible",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "resume"
+            }
+          ]
+        },
+        {
+          "name": "Make a Small Edit to Contact Info",
+          "command": "If on the finalize page, click on the contact information section to edit it. If in the resume builder, navigate to the contact info section. Update the phone number to 555-999-8888 to verify editing works. Click Save or Next to confirm the changes",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Edit Saved Successfully",
+          "command": "Take a screenshot to confirm the edit was saved. Look for a success message or verify the updated information is reflected in the preview. Navigate back to the dashboard or finalize page to confirm changes persisted",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ],
+      "teardown": {
+        "commands": [
+          "Take a final screenshot of the edited resume",
+          "Close any open dialogs"
+        ]
+      }
+    },
+    {
+      "name": "Download Resume from Dashboard",
+      "description": "Login as existing user, navigate to dashboard, and verify the user can download their resume",
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Wait for page to load"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Navigate to Login",
+          "command": "Click on the Login or Sign In link on the landing page to navigate to the authentication page",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "auth"
+            }
+          ]
+        },
+        {
+          "name": "Login with Existing User Credentials",
+          "command": "Read the email and password from UserDetails.json for the most recent user and fill in the login form. Enter the email in the email field and password in the password field, then click Sign In or Log In button",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Dashboard Loaded",
+          "command": "Wait for the dashboard page to load and verify the user's resumes are displayed. Take a screenshot of the dashboard",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "resume"
+            }
+          ]
+        },
+        {
+          "name": "Click Download on Resume",
+          "command": "Find the first resume card on the dashboard and click the Download button on it. If the Download button is not directly visible, check the more-options menu (three dots or kebab menu) on the resume card and click Download from there",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Select Download Format",
+          "command": "If a download format dialog appears with options like PDF, Word, or Text, select PDF as the download format and click the download/confirm button. If the download starts immediately without a dialog, that is also acceptable",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        },
+        {
+          "name": "Verify Download Initiated",
+          "command": "Take a screenshot to verify the download was initiated or completed. Look for a download confirmation message, a download progress indicator, or check if the browser shows a download notification. Verify there are no error messages on the page",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ],
+      "teardown": {
+        "commands": [
+          "Take a final screenshot confirming download status",
+          "Close any open dialogs"
+        ]
+      }
+    }
+  ]
+}

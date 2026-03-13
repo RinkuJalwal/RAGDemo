@@ -1,0 +1,247 @@
+{
+  "scenarios": [
+    {
+      "name": "Required Email Validation - Empty Submit",
+      "description": "Verify that submitting contact info without an email shows a validation error",
+      "tags": ["negative", "validation", "contact_info"],
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder contact information section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Fill only name fields (no email)",
+          "command": "Fill in first name as John and last name as Doe, but leave email empty",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#textFNAM"
+            }
+          ]
+        },
+        {
+          "name": "Click Next without email",
+          "command": "Click the Next button to proceed to work history",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "email"
+            },
+            {
+              "type": "url_matches",
+              "pattern": "cntc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Invalid Email Format",
+      "description": "Verify that an invalid email format triggers a validation message",
+      "tags": ["negative", "validation", "contact_info"],
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder contact information section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Enter invalid email",
+          "command": "Fill in email as not-an-email",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#EMAI"
+            }
+          ]
+        },
+        {
+          "name": "Click Next with bad email",
+          "command": "Click the Next button to proceed",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "cntc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Special Characters in Name Fields",
+      "description": "Verify the form handles special characters (apostrophes, hyphens, accents) in names",
+      "tags": ["edge_case", "contact_info"],
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder contact information section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Enter names with special characters",
+          "command": "Fill in first name as O'Brien, last name as García-López, and email as obrien@example.com",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#textFNAM"
+            }
+          ]
+        },
+        {
+          "name": "Verify special characters preserved",
+          "command": "Get the visible text on the page to verify the names are displayed correctly",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "O'Brien"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Back Button After Partial Form Fill",
+      "description": "Fill contact info, navigate to next page, go back, and verify data persists",
+      "tags": ["edge_case", "navigation", "state_persistence"],
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder contact information section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Fill complete contact info",
+          "command": "Fill first name as Test, last name as User, email as test@example.com, phone as 555-000-1234",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#textFNAM"
+            }
+          ]
+        },
+        {
+          "name": "Navigate to next section",
+          "command": "Click the Next button to proceed to work history",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "expr"
+            }
+          ]
+        },
+        {
+          "name": "Go back to contact info",
+          "command": "Click the Go Back button to return to contact information",
+          "validations": [
+            {
+              "type": "url_matches",
+              "pattern": "cntc"
+            }
+          ]
+        },
+        {
+          "name": "Verify data persisted",
+          "command": "Check that the first name field still contains 'Test'",
+          "validations": [
+            {
+              "type": "text_contains",
+              "text": "Test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Empty Work Experience Submission",
+      "description": "Verify behavior when trying to proceed from work experience without adding any job",
+      "tags": ["negative", "work_experience"],
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder work experience section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Skip directly to next",
+          "command": "Click the Next button without filling any work experience fields",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Very Long Text Input",
+      "description": "Verify the form handles extremely long text input gracefully",
+      "tags": ["edge_case", "boundary", "contact_info"],
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder contact information section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Enter very long first name",
+          "command": "Fill in first name as Wolfeschlegelsteinhausenbergerdorffvoralternwarengewissenhaftschaferswessenschafewaaborkommenlansen, last name as Test, email as longname@example.com",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#textFNAM"
+            }
+          ]
+        },
+        {
+          "name": "Proceed and verify no errors",
+          "command": "Click the Next button to proceed",
+          "validations": [
+            {
+              "type": "console_no_errors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Page Refresh Recovery",
+      "description": "Verify that a page refresh mid-flow does not crash the application",
+      "tags": ["edge_case", "stability"],
+      "setup": {
+        "url": "https://www.myperfectresume.com",
+        "commands": [
+          "Navigate to the resume builder contact information section"
+        ]
+      },
+      "steps": [
+        {
+          "name": "Fill partial data",
+          "command": "Fill in first name as Jane and email as jane@example.com",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#textFNAM"
+            }
+          ]
+        },
+        {
+          "name": "Refresh the page",
+          "command": "Press F5 to refresh the page",
+          "validations": [
+            {
+              "type": "element_exists",
+              "selector": "#textFNAM"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
